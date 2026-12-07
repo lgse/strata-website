@@ -146,12 +146,12 @@ const faqs = [
   {
     question: 'What do I need to run Strata?',
     answer:
-      'A 64-bit, glibc-based Linux desktop with GTK 4.12+ and glibc 2.39+. Arch Linux and Omarchy are the primary supported environments; x86_64 and aarch64 release binaries are available. Other distributions need compatible runtime libraries, or a source build. The installer checks your architecture and dependencies before making changes.',
+      'A 64-bit, glibc-based Linux desktop (Wayland or X11) with glibc 2.39+. Strata renders on the GPU through Vulkan when a driver is installed, and on the CPU otherwise. Arch Linux and Omarchy are the primary supported environments; x86_64 and aarch64 release binaries are available. Other distributions need compatible runtime libraries, or a source build. The installer checks your architecture and dependencies before making changes.',
   },
   {
     question: 'Does it work without Omarchy?',
     answer:
-      'Yes. Strata is a native GTK4 application and works on compatible Linux desktops. Omarchy Quattro adds automatic, live theme following, but it is entirely optional. You can always use a bundled palette or your own custom theme.',
+      'Yes. Strata is a native Linux application built on Rune and works on compatible Linux desktops. Omarchy Quattro adds automatic, live theme following, but it is entirely optional. You can always use a bundled palette or your own custom theme.',
   },
   {
     question: 'How are previews sandboxed?',
@@ -235,7 +235,7 @@ export default function Home() {
             <div className="hero-footnote">
               <span>Free & open source</span>
               <i />
-              <span>Rust + GTK4</span>
+              <span>Rust + Rune</span>
               <i />
               <span>Made for your flow</span>
             </div>
@@ -260,7 +260,7 @@ export default function Home() {
           <div>
             <Layers3 size={21} />
             <span>
-              Truly native <strong>GTK4 + GIO</strong>
+              Truly native <strong>Rune + GIO</strong>
             </span>
           </div>
           <div>

@@ -25,13 +25,13 @@ export const metadata: Metadata = {
         : 'http://localhost:3000'),
   ),
   title: 'Strata: Navigate every layer.',
-  description: `Meet your new flow. Strata is a fast, keyboard-first Linux file manager built with Rust and GTK4. Miller columns, rich sandboxed previews, and ${themes.length} beautiful themes.`,
+  description: `Meet your new flow. Strata is a fast, keyboard-first Linux file manager built with Rust and Rune. Miller columns, rich sandboxed previews, and ${themes.length} beautiful themes.`,
   applicationName: 'Strata',
   icons: { icon: '/brand/strata.svg', apple: '/brand/strata.svg' },
   openGraph: {
     title: 'Strata: Navigate every layer.',
     description:
-      'A file manager that moves like you think. Native Linux. Rust + GTK4. Entirely yours.',
+      'A file manager that moves like you think. Native Linux. Rust + Rune. Entirely yours.',
     type: 'website',
     images: [{ url: '/opengraph-image', width: 1200, height: 630 }],
   },

@@ -577,7 +577,7 @@ test('FAQ disclosures and mobile navigation work', async ({ page, isMobile }) =>
     await expect(page).toHaveURL(/#features$/);
   }
   await page.locator('summary').filter({ hasText: 'What do I need to run Strata?' }).click();
-  await expect(page.locator('details[open] > p')).toContainText('GTK 4.12+');
+  await expect(page.locator('details[open] > p')).toContainText('glibc 2.39+');
   // The thirteen interface languages, in the app's own spelling, plus layout-aware shortcuts.
   const languages = page.getByRole('list', { name: 'Interface languages' }).getByRole('listitem');
   await expect(languages).toHaveCount(13);

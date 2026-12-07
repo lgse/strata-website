@@ -82,7 +82,7 @@ version = "1.0.0"
 edition = "2024"
 
 [dependencies]
-gtk = { package = "gtk4", version = "0.10" }`,
+rune = { git = "https://github.com/anomalyco/rune" }`,
   },
 };
 

@@ -54,7 +54,7 @@ export default function OpenGraphImage() {
         <span style={{ color: '#7aa2f7' }}>every layer.</span>
       </div>
       <div style={{ display: 'flex', marginTop: 35, fontSize: 22, color: '#929ab9' }}>
-        Native Linux. Rust + GTK4. Entirely yours.
+        Native Linux. Rust + Rune. Entirely yours.
       </div>
       <div
         style={{

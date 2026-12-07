@@ -11,7 +11,7 @@ Fresh, intentional app captures would make the next version more authentic. Exis
 3. **Grid + type grouping.** A mixed directory containing images, PDFs, code, and folders. Show useful, fully loaded thumbnails.
 4. **GPU video preview.** A 6–10 second loop of a video playing within the real preview pane, with the app still visible. Confirm the capture uses a supported accelerated path if it is labeled GPU-accelerated.
 5. **Omarchy theme sync.** Change Tokyo Night → Catppuccin or Rosé Pine and show Strata updating live. Useful as a short split-screen or before/after sequence.
-6. **Large-directory scrolling.** A 200k-entry fixture if that claim is to be published. Include the app build, hardware, GTK version, cache state, and a real sustained scrolling run. Do not turn one machine's result into a universal frame-rate promise.
+6. **Large-directory scrolling.** A 200k-entry fixture if that claim is to be published. Include the app build, Rune revision, hardware, GPU driver, cache state, and a real sustained scrolling run. Do not turn one machine's result into a universal frame-rate promise.
 7. **Newer features.** Tree mode, independently split panes, and keybinding customization, together with the source branch/release that implements them.
 
 ## Capture guidelines

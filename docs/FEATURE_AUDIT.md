@@ -23,7 +23,7 @@ The repository README lags some newer implementation details (it still mentions 
 | Text/code previews in sandbox    | README explicitly distinguishes bounded in-process text reads (1 MiB)                                              | Exception stated in FAQs and Code preview; never claim every preview uses a separate process                   |
 | “Anything” previewable           | Supported image, RAW, PDF, text, source, audio, video paths documented                                             | Supported families listed; not a universal file-format promise                                                 |
 | 200,000 files scroll smoothly    | Public deterministic fixtures/baseline document up to **100,000** entries; benchmark is machine-specific           | Uses documented 100k fixture and <4 ms UI insertion sample, clearly qualified; no unsupported 200k/60fps claim |
-| Rust, GTK4, GIO, small footprint | `Cargo.toml`, README, architecture docs                                                                            | Native architecture, background I/O, virtualization, no Electron. No unverified MB/binary-size claims          |
+| Rust, Rune, GIO, small footprint | `Cargo.toml`, README, architecture docs                                                                            | Native architecture, background I/O, virtualization, no Electron. No unverified MB/binary-size claims          |
 | Print from context menu/previews | `src/ui/preview.rs` and print layout tests                                                                         | Supported document/image printing feature                                                                      |
 | GPU video previews               | README and sandbox docs: media-only VA-API/Vulkan attempts, software fallback                                      | Supported GPU pipeline qualification; not guaranteed hardware acceleration on every host                       |
 | Consent-based updates            | Update services, release-channel docs                                                                              | Opt-in checks, release notes, verified binary installation                                                     |
@@ -49,7 +49,7 @@ The repository README lags some newer implementation details (it still mentions 
 
 1. Supply the implementation/branch for tree mode, independent split panes, key remapping, and any SCP support newer than this checkout.
 2. Re-sync the catalog once it reaches 100+; the page count updates automatically.
-3. Supply a reproducible 200k-file scrolling capture/benchmark with build, hardware, GTK version, and cache conditions. Existing baseline timings are engineering samples, not universal guarantees.
+3. Supply a reproducible 200k-file scrolling capture/benchmark with build, Rune revision, hardware, GPU driver, and cache conditions. Existing baseline timings are engineering samples, not universal guarantees.
 4. Provide supported-format additions rather than a blanket “anything” claim.
 
 ## Illustrations vs. app behavior
