@@ -125,7 +125,7 @@ const features = [
     tag: 'CUSTOM THEMES',
   },
 ];
-// Interface languages, in the app's own order and spelling (src/i18n.rs).
+// Interface languages, in the app's own order and spelling (crates/strata-core/src/i18n.rs).
 const languages: [code: string, label: string][] = [
   ['en', 'English'],
   ['fr', 'Français'],
@@ -137,6 +137,7 @@ const languages: [code: string, label: string][] = [
   ['ko', '한국어'],
   ['vi', 'Tiếng Việt'],
   ['it', 'Italiano'],
+  ['tr', 'Türkçe'],
   ['ru', 'Русский'],
   ['zh-CN', '简体中文'],
   ['zh-TW', '正體中文'],
@@ -166,7 +167,7 @@ const faqs = [
   {
     question: 'Which languages does Strata speak?',
     answer:
-      'Thirteen: English, French, Hungarian, German, Spanish, Japanese, Brazilian Portuguese, Korean, Vietnamese, Italian, Russian, Simplified Chinese, and Traditional Chinese. Pick one in Settings or follow the system locale. Keyboard shortcuts are layout-aware too: a key pressed on a Cyrillic or other non-Latin layout resolves to its QWERTY position, so the same bindings work everywhere.',
+      'Fourteen: English, French, Hungarian, German, Spanish, Japanese, Brazilian Portuguese, Korean, Vietnamese, Italian, Turkish, Russian, Simplified Chinese, and Traditional Chinese. Pick one in Settings or follow the system locale. Keyboard shortcuts are layout-aware too: a key pressed on a Cyrillic or other non-Latin layout resolves to its QWERTY position, so the same bindings work everywhere.',
   },
   {
     question: 'Is it really free and open source?',
@@ -436,7 +437,7 @@ export default function Home() {
             <div className="languages-heading">
               <Languages size={20} strokeWidth={1.5} />
               <div>
-                <strong>Speaks 13 languages.</strong>
+                <strong>Speaks 14 languages.</strong>
                 <p>
                   Shortcuts work on any keyboard layout. A key pressed on a Cyrillic or other
                   non-Latin layout resolves to its QWERTY position, so j and k still move you.
