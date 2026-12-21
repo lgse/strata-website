@@ -1958,6 +1958,20 @@ body:has(dialog[open]) {
 .detail-card:hover {
   background: color-mix(in srgb, var(--accent) 3%, var(--page));
 }
+/* Three across on wide screens, on a six-track grid so a last row of two
+   cards shares the width evenly instead of leaving an empty cell. */
+@media (min-width: 851px) {
+  .feature-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .detail-card {
+    grid-column: span 2;
+  }
+  .detail-card:nth-child(3n + 1):nth-last-child(2),
+  .detail-card:nth-child(3n + 2):last-child {
+    grid-column: span 3;
+  }
+}
 .detail-icon {
   width: 40px;
   height: 40px;

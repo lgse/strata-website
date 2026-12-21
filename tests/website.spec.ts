@@ -578,9 +578,11 @@ test('FAQ disclosures and mobile navigation work', async ({ page, isMobile }) =>
   }
   await page.locator('summary').filter({ hasText: 'What do I need to run Strata?' }).click();
   await expect(page.locator('details[open] > p')).toContainText('glibc 2.39+');
-  // The fourteen interface languages, in the app's own spelling, plus layout-aware shortcuts.
+  // The sixteen interface languages, in the app's own spelling, plus layout-aware shortcuts.
   const languages = page.getByRole('list', { name: 'Interface languages' }).getByRole('listitem');
-  await expect(languages).toHaveCount(14);
+  await expect(languages).toHaveCount(16);
+  await expect(languages.filter({ hasText: 'Polski' })).toHaveAttribute('lang', 'pl');
+  await expect(languages.filter({ hasText: 'Svenska' })).toHaveAttribute('lang', 'sv');
   await expect(languages.filter({ hasText: 'Türkçe' })).toHaveAttribute('lang', 'tr');
   await expect(languages.filter({ hasText: 'Magyar' })).toHaveAttribute('lang', 'hu');
   await expect(languages.filter({ hasText: '正體中文' })).toHaveAttribute('lang', 'zh-TW');
@@ -588,6 +590,32 @@ test('FAQ disclosures and mobile navigation work', async ({ page, isMobile }) =>
   await expect(languages.filter({ hasText: '日本語' })).toHaveAttribute('lang', 'ja');
   await page.locator('summary').filter({ hasText: 'Which languages does Strata speak?' }).click();
   await expect(page.locator('details[open] > p').last()).toContainText('Cyrillic');
+});
+
+test('feature cards fill every row of the grid', async ({ page }) => {
+  await page.goto('/');
+  for (const width of [1440, 1024, 768, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    // The last row spans the grid's inner width, edge to edge, at every column count.
+    const { inner, lastRow } = await page.locator('.feature-grid').evaluate((grid) => {
+      const box = grid.getBoundingClientRect();
+      const cards = [...grid.children].map((card) => card.getBoundingClientRect());
+      const bottom = Math.max(...cards.map((card) => card.bottom));
+      const row = cards.filter((card) => Math.abs(card.bottom - bottom) < 1);
+      return {
+        inner: {
+          left: box.left + grid.clientLeft,
+          right: box.left + grid.clientLeft + grid.clientWidth,
+        },
+        lastRow: {
+          left: Math.min(...row.map((card) => card.left)),
+          right: Math.max(...row.map((card) => card.right)),
+        },
+      };
+    });
+    expect(lastRow.left).toBeCloseTo(inner.left, 0);
+    expect(lastRow.right).toBeCloseTo(inner.right, 0);
+  }
 });
 
 for (const { id: theme } of siteThemes) {

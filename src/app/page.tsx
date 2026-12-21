@@ -15,10 +15,12 @@ import {
   Monitor,
   MousePointer2,
   Network,
+  PackagePlus,
   Paintbrush,
   PanelsLeftRight,
   Pin,
   Printer,
+  Puzzle,
   ShieldCheck,
   Terminal,
   Type,
@@ -67,6 +69,13 @@ const features = [
     description:
       'Drag and drop. Cut, copy, and paste. Rename inline. Undo your latest move or move to Trash when plans change.',
     tag: 'EVERYDAY FILE OPERATIONS',
+  },
+  {
+    icon: PackagePlus,
+    title: 'Gather first. Place once.',
+    description:
+      'Set files aside on the shelf from as many folders as you like, then copy or move them together. Browsing carries on while it’s open.',
+    tag: 'THE SHELF',
   },
   {
     icon: Network,
@@ -124,10 +133,18 @@ const features = [
       'Build a palette with live previews in the app. Save it as a shareable TOML theme. Your desktop deserves your signature.',
     tag: 'CUSTOM THEMES',
   },
+  {
+    icon: Puzzle,
+    title: 'Room to grow.',
+    description:
+      'Add previews, Git status badges, and sidebar sections with Luau plugins. Each one runs sandboxed and stays off until you turn it on.',
+    tag: 'SANDBOXED LUAU PLUGINS',
+  },
 ];
 // Interface languages, in the app's own order and spelling (crates/strata-core/src/i18n.rs).
 const languages: [code: string, label: string][] = [
   ['en', 'English'],
+  ['pl', 'Polski'],
   ['fr', 'Français'],
   ['hu', 'Magyar'],
   ['de', 'Deutsch'],
@@ -139,6 +156,7 @@ const languages: [code: string, label: string][] = [
   ['it', 'Italiano'],
   ['tr', 'Türkçe'],
   ['ru', 'Русский'],
+  ['sv', 'Svenska'],
   ['zh-CN', '简体中文'],
   ['zh-TW', '正體中文'],
 ];
@@ -165,9 +183,14 @@ const faqs = [
       'Yes. Enter an smb:// or sftp:// URI in the location field. Strata uses GIO/GVfs and prompts for authentication when needed. FTP, FTPS, and WebDAV are supported with the corresponding installed backends. SCP-style user@host:path addresses are not supported in the current source; use an sftp:// URI for SSH-based browsing.',
   },
   {
+    question: 'Can I extend Strata?',
+    answer:
+      'Yes, with Luau plugins. A plugin can preview new file types, annotate files and folders (the bundled Git Status plugin adds status badges and a sortable column), or add a sidebar section, such as your Tailscale devices. Each plugin runs in its own Luau VM with memory and CPU limits, and any command-line tool it calls runs inside Bubblewrap. Plugins, bundled or your own, stay off until you turn them on in Settings, which lists what each one asks for. Your own reload as you save them.',
+  },
+  {
     question: 'Which languages does Strata speak?',
     answer:
-      'Fourteen: English, French, Hungarian, German, Spanish, Japanese, Brazilian Portuguese, Korean, Vietnamese, Italian, Turkish, Russian, Simplified Chinese, and Traditional Chinese. Pick one in Settings or follow the system locale. Keyboard shortcuts are layout-aware too: a key pressed on a Cyrillic or other non-Latin layout resolves to its QWERTY position, so the same bindings work everywhere.',
+      'Sixteen: English, Polish, French, Hungarian, German, Spanish, Japanese, Brazilian Portuguese, Korean, Vietnamese, Italian, Turkish, Russian, Swedish, Simplified Chinese, and Traditional Chinese. Pick one in Settings or follow the system locale. Keyboard shortcuts are layout-aware too: a key pressed on a Cyrillic or other non-Latin layout resolves to its QWERTY position, so the same bindings work everywhere.',
   },
   {
     question: 'Is it really free and open source?',
@@ -437,7 +460,7 @@ export default function Home() {
             <div className="languages-heading">
               <Languages size={20} strokeWidth={1.5} />
               <div>
-                <strong>Speaks 14 languages.</strong>
+                <strong>Speaks 16 languages.</strong>
                 <p>
                   Shortcuts work on any keyboard layout. A key pressed on a Cyrillic or other
                   non-Latin layout resolves to its QWERTY position, so j and k still move you.
