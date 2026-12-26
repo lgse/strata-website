@@ -151,12 +151,16 @@ const languages: [code: string, label: string][] = [
   ['es', 'Español'],
   ['ja', '日本語'],
   ['pt-BR', 'Português (Brasil)'],
+  ['pt-PT', 'Português (Portugal)'],
   ['ko', '한국어'],
   ['vi', 'Tiếng Việt'],
   ['it', 'Italiano'],
   ['tr', 'Türkçe'],
   ['ru', 'Русский'],
   ['sv', 'Svenska'],
+  ['cs', 'Čeština'],
+  ['nl', 'Nederlands'],
+  ['uk', 'Українська'],
   ['zh-CN', '简体中文'],
   ['zh-TW', '正體中文'],
 ];
@@ -190,7 +194,7 @@ const faqs = [
   {
     question: 'Which languages does Strata speak?',
     answer:
-      'Sixteen: English, Polish, French, Hungarian, German, Spanish, Japanese, Brazilian Portuguese, Korean, Vietnamese, Italian, Turkish, Russian, Swedish, Simplified Chinese, and Traditional Chinese. Pick one in Settings or follow the system locale. Keyboard shortcuts are layout-aware too: a key pressed on a Cyrillic or other non-Latin layout resolves to its QWERTY position, so the same bindings work everywhere.',
+      'Twenty: English, Polish, French, Hungarian, German, Spanish, Japanese, Brazilian Portuguese, European Portuguese, Korean, Vietnamese, Italian, Turkish, Russian, Swedish, Czech, Dutch, Ukrainian, Simplified Chinese, and Traditional Chinese. Pick one in Settings or follow the system locale. Keyboard shortcuts are layout-aware too: a key pressed on a Cyrillic or other non-Latin layout resolves to its QWERTY position, so the same bindings work everywhere.',
   },
   {
     question: 'Is it really free and open source?',
@@ -460,7 +464,7 @@ export default function Home() {
             <div className="languages-heading">
               <Languages size={20} strokeWidth={1.5} />
               <div>
-                <strong>Speaks 16 languages.</strong>
+                <strong>Speaks 20 languages.</strong>
                 <p>
                   Shortcuts work on any keyboard layout. A key pressed on a Cyrillic or other
                   non-Latin layout resolves to its QWERTY position, so j and k still move you.

@@ -578,11 +578,18 @@ test('FAQ disclosures and mobile navigation work', async ({ page, isMobile }) =>
   }
   await page.locator('summary').filter({ hasText: 'What do I need to run Strata?' }).click();
   await expect(page.locator('details[open] > p')).toContainText('glibc 2.39+');
-  // The sixteen interface languages, in the app's own spelling, plus layout-aware shortcuts.
+  // The twenty interface languages, in the app's own spelling, plus layout-aware shortcuts.
   const languages = page.getByRole('list', { name: 'Interface languages' }).getByRole('listitem');
-  await expect(languages).toHaveCount(16);
+  await expect(languages).toHaveCount(20);
   await expect(languages.filter({ hasText: 'Polski' })).toHaveAttribute('lang', 'pl');
   await expect(languages.filter({ hasText: 'Svenska' })).toHaveAttribute('lang', 'sv');
+  await expect(languages.filter({ hasText: 'Čeština' })).toHaveAttribute('lang', 'cs');
+  await expect(languages.filter({ hasText: 'Nederlands' })).toHaveAttribute('lang', 'nl');
+  await expect(languages.filter({ hasText: 'Українська' })).toHaveAttribute('lang', 'uk');
+  await expect(languages.filter({ hasText: 'Português (Portugal)' })).toHaveAttribute(
+    'lang',
+    'pt-PT',
+  );
   await expect(languages.filter({ hasText: 'Türkçe' })).toHaveAttribute('lang', 'tr');
   await expect(languages.filter({ hasText: 'Magyar' })).toHaveAttribute('lang', 'hu');
   await expect(languages.filter({ hasText: '正體中文' })).toHaveAttribute('lang', 'zh-TW');
