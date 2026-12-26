@@ -164,6 +164,17 @@ test('Miller marks the parent path without a second selected row', async ({ page
   await expect(browser.locator('.miller-parent .selected')).toHaveCount(0);
 });
 
+test('List and Icons headers inset navigation half as far as the actions', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('/');
+  const header = page.locator('.app-window .file-pane > .pane-title');
+  for (const mode of ['List', 'Icons']) {
+    await page.getByRole('button', { name: mode, exact: true }).click();
+    await expect(header).toHaveCSS('padding-left', '3px');
+    await expect(header).toHaveCSS('padding-right', '6px');
+  }
+});
+
 test('file actions line up with the toolbar icons', async ({ page }) => {
   await page.goto('/');
   for (const width of [390, 900, 1440]) {

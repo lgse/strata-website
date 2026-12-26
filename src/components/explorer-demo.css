@@ -1265,9 +1265,13 @@
   pointer-events: auto;
 }
 
-/* The list heading continues the pane header's rule; do not draw it twice. */
+/* The list heading continues the pane header's rule; do not draw it twice.
+   The navigation buttons sit half as far from the edge as the actions. */
 .app-window .mode-column .file-pane > .pane-title {
   margin: 0;
+}
+.app-window :is(.mode-grid, .mode-column) .file-pane > .pane-title {
+  padding-left: 3px;
 }
 .app-window .mode-column .table-heading {
   border-top: 0;
